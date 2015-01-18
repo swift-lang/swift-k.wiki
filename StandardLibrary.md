@@ -64,7 +64,7 @@ This probably needs some discussion.
 
 ```int[] random(int seed, int min, int max)```
 
-Returns a (lazy) deterministic uniform random sequence. The implementation will have to be inefficient unless the values are accessed in order.
+Returns a (lazy) deterministic uniform random sequence. The implementation will have to be inefficient unless the values are accessed in order. Well, maybe not. A crypto-hash of some function of the seed and the index could probably work as a democratically-slow random-access array.
 
 ```float[] random(int seed, float min, float max)```
 
