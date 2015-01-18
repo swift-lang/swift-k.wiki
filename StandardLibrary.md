@@ -153,5 +153,27 @@ This is meant to allow the use of capture groups to, for example, do replacement
 
 Not sure about this one, but because we would not otherwise offer a comprehensive regexp library, this could be used to return an array with all capture groups in a regexp. I do not see how this would be possible with any of the other functions.
 
+## Array functions
 
+```T[K] slice(T[K] a, int start, int end)```
+
+```T[int][K] split(T[K], int n)```
+
+Splits an array into chunks of size n. The last element of the returned array could have fewer than n elements
+
+```T[int] join(T[K1][K2] a)```
+
+Joins a number of arrays into a single array. If an ordering exists on K1 and/or K2, it should be preserved.
+
+```T[int] join(T[K]... arrays)```
+
+```T[int] compact(T[K] a)```
+
+Returns an int-indexed array containing all elements of T[K]. The exact mapping between between the keys in the initial array and the integer keys is not specified, but it is guaranteed that the same input will always return the same output.
+
+```T[K][int] zip(T[K] a, T[K] b)```
+
+
+
+## I/O
 
