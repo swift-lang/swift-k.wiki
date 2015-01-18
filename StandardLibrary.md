@@ -177,3 +177,16 @@ Returns an int-indexed array containing all elements of T[K]. The exact mapping 
 
 ## I/O
 
+```any read(file f, string format="None")```
+
+Reads data from a file. A minimum of the following formats should be supported:
+ * "None" - read the entire file as a string
+ * "FieldAndValue" - field = value, one per line
+
+Other possible/desired formats:
+ * "CSV" - read a CSV file (for backwards compatibility with K's readData)
+ * "JSON"
+
+```file write(any data, string format="None")```
+
+The inverse of read(), with relevant constraints on what "None" and "CSV" can do.
