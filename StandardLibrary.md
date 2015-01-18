@@ -6,41 +6,152 @@ This mostly reflects pre 1.5 java.lang.Math
 
 ***
 
-Trig functions
+### Trig functions
 
-    float sin(float x)
-    float cos(float x)
-    float tan(float x)
-    float asin(float x)
-    float acos(float x)
-    float atan(float x)
-    float atan2(float y, float x)
+```float sin(float x)```
 
-Exponentials/Powers
+```float cos(float x)```
 
-    float exp(float x)
-    float log(float x)
-    float pow(float base, float exponent)
-    float sqrt(float x)
-    float cbrt(float x)
+```float tan(float x)```
+
+```float asin(float x)```
+
+```float acos(float x)```
+
+```float atan(float x)```
+
+```float atan2(float y, float x)```
+
+### Exponentials/Powers
+
+```float exp(float x)```
+
+```float log(float x)```
+
+```float pow(float base, float exponent)```
+
+```float sqrt(float x)```
+
+```float cbrt(float x)```
     
 Rounding
 
-    float ceil(float x)
-    float floor(float x)
-    float round(float x)
+```float ceil(float x)```
 
-Misc
+```float floor(float x)```
 
-    int min(int a, int b)
-    float min(float a, float b)
-    int max(int a, int b)
-    float max(float a, float b)
-    int abs(int z)
-    float abs(float x)
+```float round(float x)```
+
+### Misc
+
+```int min(int a, int b)```
+
+```float min(float a, float b)```
+
+```int max(int a, int b)```
+
+```float max(float a, float b)```
+
+```int abs(int z)```
+
+```float abs(float x)```
+
+```boolean isNaN(float x)```
+
+### Random numbers
+
+This probably needs some discussion.
+
+```int[] random(int seed, int min, int max)```
+
+Returns a (lazy) deterministic uniform random sequence. The implementation will have to be inefficient unless the values are accessed in order.
+
+```float[] random(int seed, float min, float max)```
+
+Same, but with floats.
+
+```float[] gaussian(int seed)```
+
+Normally distributed random with mu = 0 and sigma = 1.
+
+### Stats
+
+Maybe. We should discuss.
+
+```float sum(float[] a)```
+
+```int sum(int[] a)```
+
+```float avg(float[] a)```
+
+```float avg(int[] a)```
+
+```float moment(float[] a, int n, float center)```
+
+Returns the n-th moment of an array about a value (center). For example, the mean would be moment(a, 1), while the standard deviation is moment(a, 2, avg(a)).
+
+```float moment(int[] a, int n, float center)```
 
 :question: Do we need shift and other bitwise operators? One could potentially use division/multiplication to emulate them, but there are subtleties with rounding and signs that might make it tricky.
 
+## Conversion functions
+
+```int toInt(float x)```
+
+```float toFloat(int z)```
+
+```int parseInt(string s, int base = 10)```
+
+```float parseFloat(string s)```
+
+```string toString(int z)```
+
+```string toString(float x)```
+
+```string toString(boolean b)```
+
+## String functions
+
+:question: Should we have a separate concatenation function or should overloading "+" be enough?
+:exclamation: I like Python's use of negative indices to signify an index relative to the end of the string. However, that doesn't work well with exclusive end indices (like Java's). Perhaps, a compromise solution would be to only use -1 to signify length(str).
+
+```int length(string s)```
+
+```string[] split(string s, string delimiter, int max = -1)```
+
+```string[] splitRe(string s, string regexp, int max = -1)```
+
+ like split(), except the delimiter is a regular expression
+
+```string trim(string s)```
+
+```string substring(string s, int start, int end = -1)```
+
+I frequently make the mistake of writing subString in Java. Maybe that is a choice we should consider.
+
+```string toUpper(string s)```
+
+```string toLower(string s)```
+
+```string join(string[] sa, string delimiter)```
+
+```string replaceAll(string s, string find, string replacement, int start = 0, int end = -1)```
+
+```string replaceAllRe(string s, string findRe, string replacementRe, int start = 0, int end = -1)```
+
+This is meant to allow the use of capture groups to, for example, do replacements of the sort "key1=v1, key2=v2,..." &rarr; "rep1=v1, rep2=v2,...".
+
+```int indexOf(string s, string find, int start = 0, int end = -1)```
+
+```int lastIndexOf(string s, string find, int start = -1; int end = 0)```
+
+```string format(string spec, any... args)```
+
+```boolean matches(string s, string re)```
+
+```string[] findAllRe(string s, string re)```
+
+Not sure about this one, but because we would not otherwise offer a comprehensive regexp library, this could be used to return an array with all capture groups in a regexp. I do not see how this would be possible with any of the other functions.
 
 
 
