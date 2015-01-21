@@ -1,6 +1,7 @@
 ## Math
 
 :question: **Question:** Do we support constants?
+* Why not? - Tim
 
 This mostly reflects pre 1.5 java.lang.Math
 
@@ -171,6 +172,8 @@ Returns the n-th moment of an array about a value (center). For example, the mea
 ```T[int][K] split(T[K], int n)```
 
 Splits an array into chunks of size n. The last element of the returned array could have fewer than n elements
+
+:question: if the array is sparse or not zero-based, are these indices the keys or the physical indices?
 
 ```T[int] join(T[K1][K2] a)```
 
