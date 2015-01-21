@@ -35,7 +35,7 @@ This mostly reflects pre 1.5 java.lang.Math
 
 ```float cbrt(float x)```
     
-Rounding
+### Rounding
 
 ```float ceil(float x)```
 
