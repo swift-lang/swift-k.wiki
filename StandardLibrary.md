@@ -84,8 +84,10 @@ Normally distributed random with mu = 0 and sigma = 1.
 
 ```float sum(float[] a)```
 :question: Guarantees about how the sum is computed, given that floating point addition is not associative/commutative?
+* dont make guarantees. Only reasonable guarantee would be serial from 0; parallel addition of partitions would be useful for huge arrays.  So leave order of addition undefined. - Mike
 
 ```int sum(int[] a)```
+* Do we want to add - perhaps elsewhere: ```string sum(string[] a)``` ?
 
 ```float avg(float[] a)```
 
@@ -120,6 +122,7 @@ Returns the n-th moment of an array about a value (center). For example, the mea
 
 :question: Should we have a separate concatenation function or should overloading "+" be enough?
 * Just keep strcat() for compatibility? - Tim
+* agreed - Mike
 
 :exclamation: I like Python's use of negative indices to signify an index relative to the end of the string. However, that doesn't work well with exclusive end indices (like Java's). Perhaps, a compromise solution would be to only use -1 to signify length(str).
 * Why not?  Python uses exclusive end indices. - Tim
@@ -204,6 +207,7 @@ Splits an array into chunks of size n. The last element of the returned array co
 Other possible/desired formats:
  * "CSV" - read a CSV file (for backwards compatibility with K's readData)
  * "JSON"
+ * - specify readData() compatibility more clearly.  May want to leave readData() for a while to ease transition?
 
 ```file write(any data, string format="None")```
 
