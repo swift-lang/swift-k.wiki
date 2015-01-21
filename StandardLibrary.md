@@ -63,8 +63,7 @@ Rounding
 This probably needs some discussion.
 
 ```int[] random(int seed, int min, int max)```
-
-Returns a (lazy) deterministic uniform random sequence. The implementation will have to be inefficient unless the values are accessed in order. Well, maybe not. A crypto-hash of some function of the seed and the index could probably work as a democratically-slow random-access array.
+Returns a (lazy) deterministic uniform random sequence. :exclamation: The implementation will have to be inefficient unless the values are accessed in order. Well, maybe not. A crypto-hash of some function of the seed and the index could probably work as a democratically-slow random-access array.
 
 ```float[] random(int seed, float min, float max)```
 
@@ -76,7 +75,7 @@ Normally distributed random with mu = 0 and sigma = 1.
 
 ### Stats
 
-Maybe. We should discuss.
+:exclamation: Maybe. We should discuss.
 
 ```float sum(float[] a)```
 
@@ -113,6 +112,7 @@ Returns the n-th moment of an array about a value (center). For example, the mea
 ## String functions
 
 :question: Should we have a separate concatenation function or should overloading "+" be enough?
+
 :exclamation: I like Python's use of negative indices to signify an index relative to the end of the string. However, that doesn't work well with exclusive end indices (like Java's). Perhaps, a compromise solution would be to only use -1 to signify length(str).
 
 ```int length(string s)```
@@ -127,7 +127,7 @@ Returns the n-th moment of an array about a value (center). For example, the mea
 
 ```string substring(string s, int start, int end = -1)```
 
-I frequently make the mistake of writing subString in Java. Maybe that is a choice we should consider.
+:exclamation: I frequently make the mistake of writing subString in Java. Maybe that is a choice we should consider.
 
 ```string toUpper(string s)```
 
@@ -139,7 +139,7 @@ I frequently make the mistake of writing subString in Java. Maybe that is a choi
 
 ```string replaceAllRe(string s, string findRe, string replacementRe, int start = 0, int end = -1)```
 
-This is meant to allow the use of capture groups to, for example, do replacements of the sort "key1=v1, key2=v2,..." &rarr; "rep1=v1, rep2=v2,...".
+:exclamation: This is meant to allow the use of capture groups to, for example, do replacements of the sort "key1=v1, key2=v2,..." &rarr; "rep1=v1, rep2=v2,...".
 
 ```int indexOf(string s, string find, int start = 0, int end = -1)```
 
@@ -151,7 +151,7 @@ This is meant to allow the use of capture groups to, for example, do replacement
 
 ```string[] findAllRe(string s, string re)```
 
-Not sure about this one, but because we would not otherwise offer a comprehensive regexp library, this could be used to return an array with all capture groups in a regexp. I do not see how this would be possible with any of the other functions.
+:question: Not sure about this one, but because we would not otherwise offer a comprehensive regexp library, this could be used to return an array with all capture groups in a regexp. I do not see how this would be possible with any of the other functions.
 
 ## Array functions
 
@@ -163,13 +163,13 @@ Splits an array into chunks of size n. The last element of the returned array co
 
 ```T[int] join(T[K1][K2] a)```
 
-Joins a number of arrays into a single array. If an ordering exists on K1 and/or K2, it should be preserved.
+:exclamation: Joins a number of arrays into a single array. If an ordering exists on K1 and/or K2, it should be preserved.
 
 ```T[int] join(T[K]... arrays)```
 
 ```T[int] compact(T[K] a)```
 
-Returns an int-indexed array containing all elements of T[K]. The exact mapping between between the keys in the initial array and the integer keys is not specified, but it is guaranteed that the same input will always return the same output.
+:exclamation: Returns an int-indexed array containing all elements of T[K]. The exact mapping between between the keys in the initial array and the integer keys is not specified, but it is guaranteed that the same input will always return the same output.
 
 ```T[K][int] zip(T[K] a, T[K] b)```
 
@@ -179,7 +179,7 @@ Returns an int-indexed array containing all elements of T[K]. The exact mapping 
 
 ```any read(file f, string format="None")```
 
-Reads data from a file. A minimum of the following formats should be supported:
+:exclamation: Reads data from a file. A minimum of the following formats should be supported:
  * "None" - read the entire file as a string
  * "FieldAndValue" - field = value, one per line
 
