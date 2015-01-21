@@ -207,7 +207,7 @@ Splits an array into chunks of size n. The last element of the returned array co
 Other possible/desired formats:
  * "CSV" - read a CSV file (for backwards compatibility with K's readData)
  * "JSON"
- * - specify readData() compatibility more clearly.  May want to leave readData() for a while to ease transition?
+ * - specify readData() compatibility more clearly.  May want to leave readData() for a while to ease transition? - Mike
 
 ```file write(any data, string format="None")```
 
