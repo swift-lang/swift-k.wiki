@@ -2,6 +2,7 @@
 
 :question: **Question:** Do we support constants?
 * Why not? - Tim
+* Just asking - Mihael
 
 This mostly reflects pre 1.5 java.lang.Math
 
@@ -27,7 +28,11 @@ This mostly reflects pre 1.5 java.lang.Math
 
 ```float exp(float x)```
 
-```float log(float x)```
+```float ln(float x)```
+
+```float log(float x, float base)```
+
+```float log10(float x)```
 
 ```float pow(float base, float exponent)```
 
@@ -66,6 +71,7 @@ This mostly reflects pre 1.5 java.lang.Math
 This probably needs some discussion.
 
 :exclamation: As primitives we should provide something simpler that doesn't depend on lazy arrays.  I have a number of implementation concerns for Swift/T.
+:sweat_drops: Unfortunately I'm not sure how to keep it deterministic so that restart logs would work - Mihael
 
 ```int[] random(int seed, int min, int max)```
 Returns a (lazy) deterministic uniform random sequence. :exclamation: The implementation will have to be inefficient unless the values are accessed in order. Well, maybe not. A crypto-hash of some function of the seed and the index could probably work as a democratically-slow random-access array.
@@ -101,6 +107,7 @@ Returns the n-th moment of an array about a value (center). For example, the mea
 
 :question: Do we need shift and other bitwise operators? One could potentially use division/multiplication to emulate them, but there are subtleties with rounding and signs that might make it tricky.
 * I think if there is a use case common enough that people will need them, we should support them.  Emulation seems impractical. -Tim
+* Right, does anybody know of a use case? -Mihael
 
 ## Conversion functions
 
@@ -124,8 +131,11 @@ Returns the n-th moment of an array about a value (center). For example, the mea
 * Just keep strcat() for compatibility? - Tim
 * agreed - Mike
 
+```string strcat(string... s)```
+
 :exclamation: I like Python's use of negative indices to signify an index relative to the end of the string. However, that doesn't work well with exclusive end indices (like Java's). Perhaps, a compromise solution would be to only use -1 to signify length(str).
 * Why not?  Python uses exclusive end indices. - Tim
+* Because if s.charAt(-1) is the last character then in an end-exclusive convention, s.substring(0, 0) would represent the whole string. If -1 represents the length, then s == s.substring(0, -1), but the last character is s.charAt(-2). - Mihael
 
 ```int length(string s)```
 
@@ -168,6 +178,8 @@ Returns the n-th moment of an array about a value (center). For example, the mea
 
 :question: do we need reverse?
 
+:sweat_drops: It's not very common as far as I can tell. Is there at least one use case in the whole history of Swift? -Mihael
+
 ## Array functions
 
 ```T[K] slice(T[K] a, int start, int end)```
@@ -178,6 +190,8 @@ Splits an array into chunks of size n. The last element of the returned array co
 
 :question: if the array is sparse or not zero-based, are these indices the keys or the physical indices?
 
+:sweat_drops: the [int] keys label the chunks. The [K] indices are the actual keys. In other words it splits a hashtable into multiple hastables without losing the mappings. -Mihael
+
 ```T[int] join(T[K1][K2] a)```
 
 :exclamation: Joins a number of arrays into a single array. If an ordering exists on K1 and/or K2, it should be preserved.
@@ -186,11 +200,15 @@ Splits an array into chunks of size n. The last element of the returned array co
 
 :exclamation: The overloading is ambiguous.  In the second one T could be an array type.
 
+:sweat_drops: True.
+
 ```T[int] compact(T[K] a)```
 
 :exclamation: Returns an int-indexed array containing all elements of T[K]. The exact mapping between between the keys in the initial array and the integer keys is not specified, but it is guaranteed that the same input will always return the same output.
 
 :question: Why not guarantee that the order is stable?
+
+:sweat_drops: For K == int, sure. Is there something else I'm missing? -Mihael
 
 ```T[K][int] zip(T[K] a, T[K] b)```
 
