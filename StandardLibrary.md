@@ -209,7 +209,7 @@ Splits an array into chunks of size n. The last element of the returned array co
 
 :question: Why not guarantee that the order is stable?
 
-:sweat_drops: For K == int, sure. Is there something else I'm missing? -Mihael
+:sweat_drops: What would "stable" mean here? -Mihael
 
 ```T[K][int] zip(T[K] a, T[K] b)```
 
