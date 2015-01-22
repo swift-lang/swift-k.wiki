@@ -71,6 +71,7 @@ This mostly reflects pre 1.5 java.lang.Math
 This probably needs some discussion.
 
 :exclamation: As primitives we should provide something simpler that doesn't depend on lazy arrays.  I have a number of implementation concerns for Swift/T.
+
 :sweat_drops: Unfortunately I'm not sure how to keep it deterministic so that restart logs would work - Mihael
 
 ```int[] random(int seed, int min, int max)```
