@@ -137,6 +137,7 @@ Returns the n-th moment of an array about a value (center). For example, the mea
 :exclamation: I like Python's use of negative indices to signify an index relative to the end of the string. However, that doesn't work well with exclusive end indices (like Java's). Perhaps, a compromise solution would be to only use -1 to signify length(str).
 * Why not?  Python uses exclusive end indices. - Tim
 * Because if s.charAt(-1) is the last character then in an end-exclusive convention, s.substring(0, 0) would represent the whole string. If -1 represents the length, then s == s.substring(0, -1), but the last character is s.charAt(-2). - Mihael
+* in an end-exclusive convention, s.substring(0,0) should be an empty string though. s.substring(0, 1) is the first character only. I tested this in both Python and Java. There is an issue though, that Python's slice syntax treats a non-existent end index differently from -1.  s[0:] is all n digits of the string, s[0:0] is the empty string, s[0:-1] is first n - 1 digits of the string.  Maybe the crux of it is that we can't emulate Python's negative indices by mapping an absent end index to -1? - Tim
 
 ```int length(string s)```
 
@@ -211,6 +212,8 @@ Splits an array into chunks of size n. The last element of the returned array co
 
 :sweat_drops: What would "stable" mean here? -Mihael
 
+:santa: If (k1, v1) and (k2, v2) are key/value pairs in the input and (k1', v1), (k2', v2) are key/value pairs in the output, then k1 < k2 <=> k1' < k2' .  I.e. the order is preserved.  It might be more practical to give the implementation leeway, but I feel like some users might expect this behaviour.
+
 ```T[K][int] zip(T[K] a, T[K] b)```
 
 
@@ -233,3 +236,5 @@ Other possible/desired formats:
 The inverse of read(), with relevant constraints on what "None" and "CSV" can do.
 
 ```string getEnv(string name)```
+
+:question: should we disambiguate between an undefined environment variable and an environment variable set to the empty string, e.g. with an extra output argument?  99% of the time the difference isn't important, but some applications may want to handle them differently.  May not be worth the hassle, or we could provide a separate function to check if it was defined.
