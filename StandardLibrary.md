@@ -1,3 +1,9 @@
+## Cross-cutting Issues
+This section is for global decisions that affect multiple functions
+* camelCase is the standard for library functions.  Non-camelcase functions may be retained for compatibility
+* In Swift/T, library functions that do not have a return value typically return a void output that allows explicit dependence on it running.
+* In Swift/T, we annotate some functions with properties like @pure that are used by the optimizer.  Do we need to include this info in the docs?
+
 ## Math
 
 :question: **Question:** Do we support constants?
@@ -245,3 +251,48 @@ The inverse of read(), with relevant constraints on what "None" and "CSV" can do
 ```string getEnv(string name)```
 
 :question: should we disambiguate between an undefined environment variable and an environment variable set to the empty string, e.g. with an extra output argument?  99% of the time the difference isn't important, but some applications may want to handle them differently.  May not be worth the hassle, or we could provide a separate function to check if it was defined.
+
+## Blobs
+Swift/T supports a range of functions for working with binary blobs.  I've included the major functions here for reference.
+
+:exclamation: This is a very low priority to port to Swift/K.  
+
+```(int o) blobSize(blob b)```
+
+Size in bytes
+
+```(blob o)   blobNull()```
+
+Zero-length blob
+
+```blobFromString(string s)```
+
+Conversion function.  Includes null terminator in blob.
+
+```((string o) stringFromBlob(blob b)```
+
+Conversion function.  Expects null terminator in blob.
+
+```(blob o) blobFromFloats(float f[])```
+
+```(blob o) blobFromInts(int i[])```
+
+```(float f[]) floatsFromBlob(blob b)```
+
+```(blob o) blobRead(file f)```
+
+```(file f) blobWrite(blob b)```
+
+```(blob o) blobZeroesFloat(int n)```
+
+## Assertions
+:exclamation: Assertions may not be to everyone's taste, but I find them very useful - Tim
+:exclamation: Input argument types are tricky. assertEqual requires equality comparison to be supported.  assertLT/assertLTE require the type to be one with a logical order.  Currently may be best to support a limited set of primitive types.
+
+```(void o) assert(boolean condition, string msg="assertion failed")```
+
+```(void o) assertEqual(string|int|float|boolean v1, string|int|float|boolean v2, string msg="assertion failed")```
+
+```(void o) assertLT(string|int|float|boolean v1, string|int|float|boolean v2, string msg="assertion failed")```
+
+```(void o) assertLTE(string|int|float|boolean v1, string|int|float|boolean v2, string msg="assertion failed")```
