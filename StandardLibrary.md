@@ -231,3 +231,5 @@ Other possible/desired formats:
 ```file write(any data, string format="None")```
 
 The inverse of read(), with relevant constraints on what "None" and "CSV" can do.
+
+```string getEnv(string name)```
