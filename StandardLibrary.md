@@ -74,6 +74,7 @@ This probably needs some discussion.
 :exclamation: As primitives we should provide something simpler that doesn't depend on lazy arrays.  I have a number of implementation concerns for Swift/T.
 
 :sweat_drops: Unfortunately I'm not sure how to keep it deterministic so that restart logs would work - Mihael
+
 :santa: Maybe we should avoid having this be the canonical way for now?  I'm not confident on implementing it in T because it seems to depend on running arbitrary code lazily when an array is read.  How about if we had, as a lowest common denominator, a type random_state and functions random_state seed_random(int seed), (random_state, int) next_random(random_state state), etc.  You could use this to fill an array if needed.  It woudl be deterministic.  Maybe one downside is that programmers might accidentally bifurcate the RNG.
 
 ```int[] random(int seed, int min, int max)```
