@@ -218,6 +218,8 @@ Splits an array into chunks of size n. The last element of the returned array co
 
 :santa: If (k1, v1) and (k2, v2) are key/value pairs in the input and (k1', v1), (k2', v2) are key/value pairs in the output, then k1 < k2 <=> k1' < k2' .  I.e. the order is preserved.  It might be more practical to give the implementation leeway, but I feel like some users might expect this behaviour.
 
+:sweat_drops: Sure. I think the problem is when there is no clear ordering on the keys. At least in theory, one can have struct types as keys, but I agree that if there is an ordering on K, then it should be "preserved" -Mihael
+
 ```T[K][int] zip(T[K] a, T[K] b)```
 
 :question: This is based on pairing up keys right?  What is behaviour if matching keys not present?  Discard them or raise an error?
