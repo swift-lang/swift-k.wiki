@@ -137,6 +137,10 @@ Returns the n-th moment of an array about a value (center). For example, the mea
 
 ```string toString(boolean b)```
 
+:exclamation: Swift/T includes a function ```repr``` that dumps any data type to a string in some implementation-specified form.  This may be useful too.  Also ```array_repr``` which is essentially map repr.
+
+:exclamation: isInt/isFloat/etc functions can be very useful.
+
 ## String functions
 
 :question: Should we have a separate concatenation function or should overloading "+" be enough?
@@ -231,6 +235,18 @@ Splits an array into chunks of size n. The last element of the returned array co
 
 :question: This is based on pairing up keys right?  What is behaviour if matching keys not present?  Discard them or raise an error?
 
+```boolean contains(V A[K] array, K key)```
+
+Returns true if the array contains the key upon closing
+
+:exclamation: Currently this doesn't return until the array is closed, even if the element is assigned.  This seems bad.
+
+```boolean exist(V A[K] array, K key)```
+
+Returns true if the array contains the key whenever the function runs (maybe before the array is closed.
+
+:exclamation: Non-deterministic.
+
 ## I/O
 
 ```any read(file f, string format="None")```
@@ -286,8 +302,9 @@ Conversion function.  Expects null terminator in blob.
 ```(blob o) blobZeroesFloat(int n)```
 
 ## Assertions
-:exclamation: Assertions may not be to everyone's taste, but I find them very useful - Tim
-:exclamation: Input argument types are tricky. assertEqual requires equality comparison to be supported.  assertLT/assertLTE require the type to be one with a logical order.  Currently may be best to support a limited set of primitive types.
+Assertions may not be to everyone's taste, but they can be very useful, especially in tests.
+
+Input argument types are tricky. assertEqual requires equality comparison to be supported.  assertLT/assertLTE require the type to be one with a logical order.  Currently may be best to support a limited set of primitive types.
 
 ```(void o) assert(boolean condition, string msg="assertion failed")```
 
