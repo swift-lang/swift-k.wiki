@@ -3,6 +3,7 @@
 :question: **Question:** Do we support constants?
 * Why not? - Tim
 * Just asking - Mihael
+* The Swift/K constant and global support is a little different from Swift/T, but we should be able to have a set of constants as part of the library in both, I think... - Tim 
 
 This mostly reflects pre 1.5 java.lang.Math
 
