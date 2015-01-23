@@ -74,6 +74,7 @@ This probably needs some discussion.
 :exclamation: As primitives we should provide something simpler that doesn't depend on lazy arrays.  I have a number of implementation concerns for Swift/T.
 
 :sweat_drops: Unfortunately I'm not sure how to keep it deterministic so that restart logs would work - Mihael
+:santa: Maybe we should avoid having this be the canonical way for now?  I'm not confident on implementing it in T because it seems to depend on running arbitrary code lazily when an array is read.  How about if we had, as a lowest common denominator, a type random_state and functions random_state seed_random(int seed), (random_state, int) next_random(random_state state), etc.  You could use this to fill an array if needed.  It woudl be deterministic.  Maybe one downside is that programmers might accidentally bifurcate the RNG.
 
 ```int[] random(int seed, int min, int max)```
 Returns a (lazy) deterministic uniform random sequence. :exclamation: The implementation will have to be inefficient unless the values are accessed in order. Well, maybe not. A crypto-hash of some function of the seed and the index could probably work as a democratically-slow random-access array.
@@ -81,6 +82,8 @@ Returns a (lazy) deterministic uniform random sequence. :exclamation: The implem
 ```float[] random(int seed, float min, float max)```
 
 Same, but with floats.
+
+:santa: I'm not sure how I feel about the overloading here.  It seems surprising to me but I'm not sure why. - Tim
 
 ```float[] gaussian(int seed)```
 
@@ -217,7 +220,7 @@ Splits an array into chunks of size n. The last element of the returned array co
 
 ```T[K][int] zip(T[K] a, T[K] b)```
 
-
+:question: This is based on pairing up keys right?  What is behaviour if matching keys not present?  Discard them or raise an error?
 
 ## I/O
 
