@@ -150,6 +150,8 @@ Returns the n-th moment of an array about a value (center). For example, the mea
 * agreed - Mike
 -->
 
+:exclamation: Swift/T's strcat takes string|float|int args.  This is tied into support for converting floats/ints to strings when concatenating to a string for the + operator. I can disentangle these two things - Tim.
+
 ```string strcat(string... s)``` :tangerine:
 
 :exclamation: I like Python's use of negative indices to signify an index relative to the end of the string. However, that doesn't work well with exclusive end indices (like Java's). Perhaps, a compromise solution would be to only use -1 to signify length(str).
