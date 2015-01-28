@@ -3,6 +3,7 @@ This section is for global decisions that affect multiple functions
 * camelCase is the standard for library functions.  Non-camelcase functions may be retained for compatibility
 * In Swift/T, library functions that do not have a return value typically return a void output that allows explicit dependence on it running.
 * In Swift/T, we annotate some functions with properties like @pure that are used by the optimizer.  Do we need to include this info in the docs?
+* Implemented functions are annotated with :tangerine: for Swift/T and :koala: for Swift/K once they exactly match the functionality described here.
 
 ## Math
 
@@ -33,7 +34,7 @@ This mostly reflects pre 1.5 java.lang.Math
 
 ### Exponentials/Powers
 
-```float exp(float x)```
+```float exp(float x)``` :tangerine: 
 
 ```float ln(float x)```
 
@@ -43,17 +44,17 @@ This mostly reflects pre 1.5 java.lang.Math
 
 ```float pow(float base, float exponent)```
 
-```float sqrt(float x)```
+```float sqrt(float x)``` :tangerine: 
 
 ```float cbrt(float x)```
     
 ### Rounding
 
-```float ceil(float x)```
+```float ceil(float x)``` :tangerine:
 
-```float floor(float x)```
+```float floor(float x)``` :tangerine:
 
-```float round(float x)```
+```float round(float x)``` :tangerine:
 
 ### Misc
 
@@ -123,7 +124,7 @@ Returns the n-th moment of an array about a value (center). For example, the mea
 
 ## Conversion functions
 
-```int toInt(float x)```
+```int toInt(float x)``` :tangerine:
 
 ```float toFloat(int z)```
 
@@ -143,18 +144,20 @@ Returns the n-th moment of an array about a value (center). For example, the mea
 
 ## String functions
 
+<!--
 :question: Should we have a separate concatenation function or should overloading "+" be enough?
 * Just keep strcat() for compatibility? - Tim
 * agreed - Mike
+-->
 
-```string strcat(string... s)```
+```string strcat(string... s)``` :tangerine:
 
 :exclamation: I like Python's use of negative indices to signify an index relative to the end of the string. However, that doesn't work well with exclusive end indices (like Java's). Perhaps, a compromise solution would be to only use -1 to signify length(str).
 * Why not?  Python uses exclusive end indices. - Tim
 * Because if s.charAt(-1) is the last character then in an end-exclusive convention, s.substring(0, 0) would represent the whole string. If -1 represents the length, then s == s.substring(0, -1), but the last character is s.charAt(-2). - Mihael
 * in an end-exclusive convention, s.substring(0,0) should be an empty string though. s.substring(0, 1) is the first character only. I tested this in both Python and Java. There is an issue though, that Python's slice syntax treats a non-existent end index differently from -1.  s[0:] is all n digits of the string, s[0:0] is the empty string, s[0:-1] is first n - 1 digits of the string.  Maybe the crux of it is that we can't emulate Python's negative indices by mapping an absent end index to -1? - Tim
 
-```int length(string s)```
+```int length(string s)``` :tangerine: 
 
 ```string[] split(string s, string delimiter, int max = -1)```
 
@@ -174,6 +177,7 @@ Returns the n-th moment of an array about a value (center). For example, the mea
 ```string toLower(string s)```
 
 ```string join(string[] sa, string delimiter)```
+:exclamation: Overloading with the array join operation may be confusing.  stringJoin?
 
 ```string replaceAll(string s, string find, string replacement, int start = 0, int end = -1)```
 
@@ -235,13 +239,13 @@ Splits an array into chunks of size n. The last element of the returned array co
 
 :question: This is based on pairing up keys right?  What is behaviour if matching keys not present?  Discard them or raise an error?
 
-```boolean contains(V A[K] array, K key)```
+```boolean contains(V A[K] array, K key)``` :tangerine: 
 
 Returns true if the array contains the key upon closing
 
 :exclamation: Currently this doesn't return until the array is closed, even if the element is assigned.  This seems bad.
 
-```boolean exist(V A[K] array, K key)```
+```boolean exists(V A[K] array, K key)``` :tangerine: 
 
 Returns true if the array contains the key whenever the function runs (maybe before the array is closed.
 
@@ -259,6 +263,8 @@ Other possible/desired formats:
  * "CSV" - read a CSV file (for backwards compatibility with K's readData)
  * "JSON"
  * - specify readData() compatibility more clearly.  May want to leave readData() for a while to ease transition? - Mike
+
+:exclamation: Should format be an enum or set of constants? - Tim
 
 ```file write(any data, string format="None")```
 
