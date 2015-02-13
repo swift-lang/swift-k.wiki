@@ -50,7 +50,9 @@ This mostly reflects pre 1.5 java.lang.Math
 
 ```float log10(float x)```
 
-```float pow(float base, float exponent)```
+```float pow(float base, float exponent)``` :tangerine:
+
+```float pow(int base, int exponent)``` :question: Should we support this overload?
 
 ```float sqrt(float x)``` :tangerine: 
 
@@ -66,19 +68,19 @@ This mostly reflects pre 1.5 java.lang.Math
 
 ### Misc
 
-```int min(int a, int b)```
+```int min(int a, int b)``` :tangerine:
 
-```float min(float a, float b)```
+```float min(float a, float b)```  :tangerine:
 
-```int max(int a, int b)```
+```int max(int a, int b)```  :tangerine:
 
-```float max(float a, float b)```
+```float max(float a, float b)```  :tangerine:
 
-```int abs(int z)```
+```int abs(int z)``` :tangerine:
 
-```float abs(float x)```
+```float abs(float x)``` :tangerine:
 
-```boolean isNaN(float x)```
+```boolean isNaN(float x)``` :tangerine:
 
 :question: Do we need to document details of floating point behavior such as invalid values, etc?
 :sweat_drops: Yes, but we can postpone that. An initial iteration is probably going to have reasonably uniform behavior for both T and K
@@ -117,18 +119,18 @@ Normally distributed random with mu = 0 and sigma = 1.
 :exclamation: Maybe. We should discuss.
 -->
 
-```float sum(float[] a)```
+```float sum(float[] a)``` :tangerine: 
 :question: Guarantees about how the sum is computed, given that floating point addition is not associative/commutative?
 * dont make guarantees. Only reasonable guarantee would be serial from 0; parallel addition of partitions would be useful for huge arrays.  So leave order of addition undefined. - Mike
 
-```int sum(int[] a)```
+```int sum(int[] a)``` :tangerine:
 * Do we want to add - perhaps elsewhere: ```string sum(string[] a)``` ?
 
 :sweat_drops: That would be equivalent to ```join()``` - Mihael
 
-```float avg(float[] a)```
+```float avg(float[] a)```  :tangerine:
 
-```float avg(int[] a)```
+```float avg(int[] a)```  :tangerine: 
 
 ```float moment(float[] a, int n, float center)```
 
@@ -144,17 +146,17 @@ Returns the n-th moment of an array about a value (center). For example, the mea
 
 ```int toInt(float x)``` :tangerine:
 
-```float toFloat(int z)```
+```float toFloat(int z)``` :tangerine: 
 
 ```int parseInt(string s, int base = 10)```
 
-```float parseFloat(string s)```
+```float parseFloat(string s)``` :tangerine: 
 
-```string toString(int z)```
+```string toString(int z)``` :tangerine: 
 
-```string toString(float x)```
+```string toString(float x)``` :tangerine: 
 
-```string toString(boolean b)```
+```string toString(boolean b)``` :question: What is exact intended output?
 
 :exclamation: Swift/T includes a function ```repr``` that dumps any data type to a string in some implementation-specified form.  This may be useful too.  Also ```array_repr``` which is essentially map repr.
 
