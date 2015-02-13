@@ -15,7 +15,6 @@ This section is for global decisions that affect multiple functions
 
 This mostly reflects pre 1.5 java.lang.Math
 
-***
 -->
 
 ### Constants
