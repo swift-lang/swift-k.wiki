@@ -7,7 +7,7 @@ This section is for global decisions that affect multiple functions
 
 ## Math
 
-<!--
+<!---
 :question: **Question:** Do we support constants?
 * Why not? - Tim
 * Just asking - Mihael
@@ -15,13 +15,14 @@ This section is for global decisions that affect multiple functions
 
 This mostly reflects pre 1.5 java.lang.Math
 
+***
 -->
 
 ### Constants
 
-```PI```
+```PI ```
 
-```E```
+```E ```
 
 ### Trig functions
 
