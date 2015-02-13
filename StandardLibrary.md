@@ -2,11 +2,12 @@
 This section is for global decisions that affect multiple functions
 * camelCase is the standard for library functions.  Non-camelcase functions may be retained for compatibility
 * In Swift/T, library functions that do not have a return value typically return a void output that allows explicit dependence on it running.
-* In Swift/T, we annotate some functions with properties like @pure that are used by the optimizer.  Do we need to include this info in the docs?
+* In Swift/T, we annotate some functions with properties like @pure that are used by the optimizer.  Do we need to include this info in the docs? :sweat_drops: I was going for all library functions being pure.
 * Implemented functions are annotated with :tangerine: for Swift/T and :koala: for Swift/K once they exactly match the functionality described here.
 
 ## Math
 
+<!--
 :question: **Question:** Do we support constants?
 * Why not? - Tim
 * Just asking - Mihael
@@ -15,6 +16,13 @@ This section is for global decisions that affect multiple functions
 This mostly reflects pre 1.5 java.lang.Math
 
 ***
+-->
+
+### Constants
+
+```PI```
+
+```E```
 
 ### Trig functions
 
@@ -73,6 +81,7 @@ This mostly reflects pre 1.5 java.lang.Math
 ```boolean isNaN(float x)```
 
 :question: Do we need to document details of floating point behavior such as invalid values, etc?
+:sweat_drops: Yes, but we can postpone that. An initial iteration is probably going to have reasonably uniform behavior for both T and K
 
 ### Random numbers
 
@@ -84,22 +93,29 @@ This probably needs some discussion.
 
 :santa: Maybe we should avoid having this be the canonical way for now?  I'm not confident on implementing it in T because it seems to depend on running arbitrary code lazily when an array is read.  How about if we had, as a lowest common denominator, a type random_state and functions random_state seed_random(int seed), (random_state, int) next_random(random_state state), etc.  You could use this to fill an array if needed.  It woudl be deterministic.  Maybe one downside is that programmers might accidentally bifurcate the RNG.
 
-```int[] random(int seed, int min, int max)```
-Returns a (lazy) deterministic uniform random sequence. :exclamation: The implementation will have to be inefficient unless the values are accessed in order. Well, maybe not. A crypto-hash of some function of the seed and the index could probably work as a democratically-slow random-access array.
+```int randomInt(int seed, int sequenceNum, int min, int max)```
+Returns a deterministic uniform random sequence indexed by sequenceNum. 
 
-```float[] random(int seed, float min, float max)```
+<!--
+:exclamation: The implementation will have to be inefficient unless the values are accessed in order. Well, maybe not. A crypto-hash of some function of the seed and the index could probably work as a democratically-slow random-access array.
+-->
+
+```float randomFloat(int seed, int sequenceNum, float min, float max)```
 
 Same, but with floats.
-
+<!--
 :santa: I'm not sure how I feel about the overloading here.  It seems surprising to me but I'm not sure why. - Tim
+-->
 
-```float[] gaussian(int seed)```
+```float gaussian(int seed, int sequenceNum)```
 
 Normally distributed random with mu = 0 and sigma = 1.
 
 ### Stats
 
+<!--
 :exclamation: Maybe. We should discuss.
+-->
 
 ```float sum(float[] a)```
 :question: Guarantees about how the sum is computed, given that floating point addition is not associative/commutative?
@@ -107,6 +123,8 @@ Normally distributed random with mu = 0 and sigma = 1.
 
 ```int sum(int[] a)```
 * Do we want to add - perhaps elsewhere: ```string sum(string[] a)``` ?
+
+:sweat_drops: That would be equivalent to ```join()``` - Mihael
 
 ```float avg(float[] a)```
 
@@ -141,6 +159,7 @@ Returns the n-th moment of an array about a value (center). For example, the mea
 :exclamation: Swift/T includes a function ```repr``` that dumps any data type to a string in some implementation-specified form.  This may be useful too.  Also ```array_repr``` which is essentially map repr.
 
 :exclamation: isInt/isFloat/etc functions can be very useful.
+:sweat_drops: Use case?
 
 ## String functions
 
@@ -151,28 +170,38 @@ Returns the n-th moment of an array about a value (center). For example, the mea
 -->
 
 :exclamation: Swift/T's strcat takes string|float|int args.  This is tied into support for converting floats/ints to strings when concatenating to a string for the + operator. I can disentangle these two things - Tim.
+:sweat_drops: we can have that as default behavior. I believe K does an automatic conversion to string also.
 
 ```string strcat(string... s)``` :tangerine:
-
+<!--
 :exclamation: I like Python's use of negative indices to signify an index relative to the end of the string. However, that doesn't work well with exclusive end indices (like Java's). Perhaps, a compromise solution would be to only use -1 to signify length(str).
 * Why not?  Python uses exclusive end indices. - Tim
 * Because if s.charAt(-1) is the last character then in an end-exclusive convention, s.substring(0, 0) would represent the whole string. If -1 represents the length, then s == s.substring(0, -1), but the last character is s.charAt(-2). - Mihael
 * in an end-exclusive convention, s.substring(0,0) should be an empty string though. s.substring(0, 1) is the first character only. I tested this in both Python and Java. There is an issue though, that Python's slice syntax treats a non-existent end index differently from -1.  s[0:] is all n digits of the string, s[0:0] is the empty string, s[0:-1] is first n - 1 digits of the string.  Maybe the crux of it is that we can't emulate Python's negative indices by mapping an absent end index to -1? - Tim
+-->
 
 ```int length(string s)``` :tangerine: 
 
-```string[] split(string s, string delimiter, int max = -1)```
+```string[] split(string s, string delimiter)```
 
-```string[] splitRe(string s, string regexp, int max = -1)```
+```string[] split(string s, string delimiter, int maxSplit)```
+
+```string[] splitRe(string s, string regexp)```
+
+```string[] splitRe(string s, string regexp, int maxSplit)```
 
  like split(), except the delimiter is a regular expression
 
 ```string trim(string s)```
 
-```string substring(string s, int start, int end = -1)```
+```string substring(string s, int start)```
 
+```string substring(string s, int start, int end)```
+
+<!--
 :exclamation: I frequently make the mistake of writing subString in Java. Maybe that is a choice we should consider.
 * I think substring is fine, personally - Tim
+-->
 
 ```string toUpper(string s)```
 
@@ -181,15 +210,25 @@ Returns the n-th moment of an array about a value (center). For example, the mea
 ```string join(string[] sa, string delimiter)```
 :exclamation: Overloading with the array join operation may be confusing.  stringJoin?
 
-```string replaceAll(string s, string find, string replacement, int start = 0, int end = -1)```
+:sweat_drops: the delimiter argument is unique to ```string join()```
 
-```string replaceAllRe(string s, string findRe, string replacementRe, int start = 0, int end = -1)```
+```string replaceAll(string s, string find, string replacement)```
+
+```string replaceAll(string s, string find, string replacement, int start, int end)```
+
+```string replaceAllRe(string s, string findRe, string replacementRe)```
+
+```string replaceAllRe(string s, string findRe, string replacementRe, int start, int end)```
 
 :exclamation: This is meant to allow the use of capture groups to, for example, do replacements of the sort "key1=v1, key2=v2,..." &rarr; "rep1=v1, rep2=v2,...".
 
-```int indexOf(string s, string find, int start = 0, int end = -1)```
+```int indexOf(string s, string find, int start)```
 
-```int lastIndexOf(string s, string find, int start = -1; int end = 0)```
+```int indexOf(string s, string find, int start, int end)```
+
+```int lastIndexOf(string s, string find, int start)```
+
+```int lastIndexOf(string s, string find, int start, int end)```
 
 ```string format(string spec, any... args)```
 
@@ -219,16 +258,19 @@ Splits an array into chunks of size n. The last element of the returned array co
 
 :exclamation: Joins a number of arrays into a single array. If an ordering exists on K1 and/or K2, it should be preserved.
 
+<!--
 ```T[int] join(T[K]... arrays)```
 
 :exclamation: The overloading is ambiguous.  In the second one T could be an array type.
 
 :sweat_drops: True.
+-->
 
 ```T[int] compact(T[K] a)```
 
-:exclamation: Returns an int-indexed array containing all elements of T[K]. The exact mapping between between the keys in the initial array and the integer keys is not specified, but it is guaranteed that the same input will always return the same output.
+:exclamation: Returns an int-indexed array containing all elements of T[K]. The exact mapping between between the keys in the initial array and the integer keys is not specified, but it is guaranteed that the same input will always return the same output. If a complete ordering exists on K, then the result is stable (i.e. the ordering is preserved). In particular, stability is guaranteed for K == int.
 
+<!--
 :question: Why not guarantee that the order is stable?
 
 :sweat_drops: What would "stable" mean here? -Mihael
@@ -236,10 +278,13 @@ Splits an array into chunks of size n. The last element of the returned array co
 :santa: If (k1, v1) and (k2, v2) are key/value pairs in the input and (k1', v1), (k2', v2) are key/value pairs in the output, then k1 < k2 <=> k1' < k2' .  I.e. the order is preserved.  It might be more practical to give the implementation leeway, but I feel like some users might expect this behaviour.
 
 :sweat_drops: Sure. I think the problem is when there is no clear ordering on the keys. At least in theory, one can have struct types as keys, but I agree that if there is an ordering on K, then it should be "preserved" -Mihael
+-->
 
 ```T[K][int] zip(T[K] a, T[K] b)```
 
 :question: This is based on pairing up keys right?  What is behaviour if matching keys not present?  Discard them or raise an error?
+
+:sweat_drops: I would vote for error instead of subtle and hard to debug issues. I'm also not very insistent on having this function.
 
 ```boolean contains(V A[K] array, K key)``` :tangerine: 
 
@@ -247,11 +292,15 @@ Returns true if the array contains the key upon closing
 
 :exclamation: Currently this doesn't return until the array is closed, even if the element is assigned.  This seems bad.
 
+:sweat_drops: Yes, I believe that as soon as the assertion that A contains key K could be made, this should return.
+
 ```boolean exists(V A[K] array, K key)``` :tangerine: 
 
 Returns true if the array contains the key whenever the function runs (maybe before the array is closed.
 
 :exclamation: Non-deterministic.
+
+:sweat_drops: I'm not sure I like that. Actually, I'm sure I don't like that.
 
 ## I/O
 
@@ -266,7 +315,11 @@ Other possible/desired formats:
  * "JSON"
  * - specify readData() compatibility more clearly.  May want to leave readData() for a while to ease transition? - Mike
 
+:sweat_drops: We leave everything as is for a while. We will need to figure out a smooth transition scheme.
+
 :exclamation: Should format be an enum or set of constants? - Tim
+
+:sweat_drops: Random string. The implementation should produce an error for an unrecognized format.
 
 ```file write(any data, string format="None")```
 
@@ -276,10 +329,14 @@ The inverse of read(), with relevant constraints on what "None" and "CSV" can do
 
 :question: should we disambiguate between an undefined environment variable and an environment variable set to the empty string, e.g. with an extra output argument?  99% of the time the difference isn't important, but some applications may want to handle them differently.  May not be worth the hassle, or we could provide a separate function to check if it was defined.
 
+:sweat_drops: Excellent point. Why don't we have ```null```?
+
 ## Blobs
 Swift/T supports a range of functions for working with binary blobs.  I've included the major functions here for reference.
 
 :exclamation: This is a very low priority to port to Swift/K.  
+
+:sweat_drops: I wonder if this can be merged with read/write, since it's essentially serialization to memory
 
 ```(int o) blobSize(blob b)```
 
