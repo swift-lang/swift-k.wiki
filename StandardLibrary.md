@@ -373,12 +373,12 @@ Conversion function.  Expects null terminator in blob.
 ## Assertions
 Assertions may not be to everyone's taste, but they can be very useful, especially in tests.
 
-Input argument types are tricky. assertEqual requires equality comparison to be supported.  assertLT/assertLTE require the type to be one with a logical order.  Currently may be best to support a limited set of primitive types.
+assertEqual requires equality comparison to be supported.  assertLT/assertLTE require the type to be one with a logical order.  For now, implemented a limited set of overloads for TEq in {string, int, float, bool} and TOrdered in {int, float}.
 
-```(void o) assert(boolean condition, string msg="assertion failed")```
+```(void o) assert(boolean condition, string msg="assertion failed")``` :tangerine:
 
-```(void o) assertEqual(string|int|float|boolean v1, string|int|float|boolean v2, string msg="assertion failed")```
+```(void o) assertEqual(TEq v1, TEq v2, string msg="assertion failed")``` :tangerine:
 
-```(void o) assertLT(string|int|float|boolean v1, string|int|float|boolean v2, string msg="assertion failed")```
+```(void o) assertLT(TOrdered v1, TOrdered v2, string msg="assertion failed")``` :tangerine:
 
-```(void o) assertLTE(string|int|float|boolean v1, string|int|float|boolean v2, string msg="assertion failed")```
+```(void o) assertLTE(TOrdered v1, TOrdered v2, string msg="assertion failed")``` :tangerine:
