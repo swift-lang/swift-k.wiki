@@ -304,6 +304,8 @@ Returns true if the array contains the key whenever the function runs (maybe bef
 
 :sweat_drops: I'm not sure I like that. Actually, I'm sure I don't like that.
 
+* Maybe we should drop this one from the standard library?  There was a use case, but it's probably not relevant for K.
+
 ## I/O
 
 ```any read(file f, string format="None")```
