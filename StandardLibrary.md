@@ -5,6 +5,19 @@ This section is for global decisions that affect multiple functions
 * In Swift/T, we annotate some functions with properties like @pure that are used by the optimizer.  Do we need to include this info in the docs? :sweat_drops: I was going for all library functions being pure.
 * Implemented functions are annotated with :tangerine: for Swift/T and :koala: for Swift/K once they exactly match the functionality described here.
 
+## Issues still needing resolution
+
+* Random numbers/sequences:
+    * changed to non-lazy sequences (Tim, would this work?)
+    * non-deterministic random still possible, but not being pushed as part of the standard library
+* Shift/bitwise ops: no use case in sight, so we need to decide something
+* ```isInt/isFloat```: 
+    * no use case
+    * also, Swift being statically-typed with no casting (so no way of doing much run-time manipulation), such a function would be completely static. But then it provides no run-time benefit and it's not hard for the programmer to figure out what these would do statically.
+* ```join/stringJoin```: see comment for ```string join(string[] sa, string delimiter)```
+* ```boolean exists(V A[K] array, K key)```: nondeterminism
+* ```getEnv```: empty string vs. variable not set
+
 ## Math
 
 <!---
