@@ -57,11 +57,13 @@ This mostly reflects pre 1.5 java.lang.Math
 
 ```float exp(float x)``` :tangerine: 
 
-```float ln(float x)```
+```float ln(float x)``` :tangerine: 
 
-```float log(float x, float base)```
+```float log(float x, float base)``` :tangerine: 
 
-```float log10(float x)```
+Note: in Swift/T we currently have log(float x) mean natural log.
+
+```float log10(float x)``` :tangerine: 
 
 ```float pow(float base, float exponent)``` :tangerine:
 
