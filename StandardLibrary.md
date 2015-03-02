@@ -33,25 +33,25 @@ This mostly reflects pre 1.5 java.lang.Math
 
 ### Constants
 
-```PI ```
+```PI ``` :tangerine: 
 
-```E ```
+```E ``` :tangerine: 
 
 ### Trig functions
 
-```float sin(float x)```
+```float sin(float x)``` :tangerine: 
 
-```float cos(float x)```
+```float cos(float x)``` :tangerine:
 
-```float tan(float x)```
+```float tan(float x)``` :tangerine:
 
-```float asin(float x)```
+```float asin(float x)``` :tangerine:
 
-```float acos(float x)```
+```float acos(float x)``` :tangerine:
 
-```float atan(float x)```
+```float atan(float x)``` :tangerine:
 
-```float atan2(float y, float x)```
+```float atan2(float y, float x)``` :tangerine:
 
 ### Exponentials/Powers
 
