@@ -14,6 +14,7 @@ This section is for global decisions that affect multiple functions
 * ```isInt/isFloat```: 
     * no use case
     * also, Swift being statically-typed with no casting (so no way of doing much run-time manipulation), such a function would be completely static. But then it provides no run-time benefit and it's not hard for the programmer to figure out what these would do statically.
+    * I initially thought these would be a way to check if a string was a valid integer/float? - Tim
 * ```join/stringJoin```: see comment for ```string join(string[] sa, string delimiter)```
 * ```boolean exists(V A[K] array, K key)```: nondeterminism
 * ```getEnv```: empty string vs. variable not set
