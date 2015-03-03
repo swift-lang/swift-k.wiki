@@ -71,7 +71,7 @@ Note: in Swift/T we currently have log(float x) mean natural log.
 
 ```float sqrt(float x)``` :tangerine: 
 
-```float cbrt(float x)```
+```float cbrt(float x)``` :tangerine: 
     
 ### Rounding
 
