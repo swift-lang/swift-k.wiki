@@ -164,7 +164,9 @@ Returns the n-th moment of an array about a value (center). For example, the mea
 
 ```float toFloat(int z)``` :tangerine: 
 
-```int parseInt(string s, int base = 10)```
+```int parseInt(string s, int base = 10)``` :tangerine: 
+
+* Note: base should be >= 2.
 
 ```float parseFloat(string s)``` :tangerine: 
 
