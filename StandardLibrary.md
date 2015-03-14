@@ -125,7 +125,7 @@ Same, but with floats.
 :santa: I'm not sure how I feel about the overloading here.  It seems surprising to me but I'm not sure why. - Tim
 -->
 
-```float gaussian(int seed, int sequenceNum)```
+```float randomGaussian(int seed, int sequenceNum)```
 
 Normally distributed random with mu = 0 and sigma = 1.
 
