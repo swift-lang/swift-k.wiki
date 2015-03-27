@@ -192,7 +192,7 @@ Returns the n-th moment of an array about a value (center). For example, the mea
 :exclamation: Swift/T's strcat takes string|float|int args.  This is tied into support for converting floats/ints to strings when concatenating to a string for the + operator. I can disentangle these two things - Tim.
 :sweat_drops: we can have that as default behavior. I believe K does an automatic conversion to string also.
 
-```string strcat(string... s)``` :tangerine:
+```string strcat(string|float|int... s)``` :tangerine:
 <!--
 :exclamation: I like Python's use of negative indices to signify an index relative to the end of the string. However, that doesn't work well with exclusive end indices (like Java's). Perhaps, a compromise solution would be to only use -1 to signify length(str).
 * Why not?  Python uses exclusive end indices. - Tim
@@ -202,7 +202,7 @@ Returns the n-th moment of an array about a value (center). For example, the mea
 
 ```int length(string s)``` :tangerine: 
 
-```string[] split(string s, string delimiter)```
+```string[] split(string s, string delimiter)``` :tangerine: 
 
 ```string[] split(string s, string delimiter, int maxSplit)```
 
@@ -212,11 +212,15 @@ Returns the n-th moment of an array about a value (center). For example, the mea
 
  like split(), except the delimiter is a regular expression
 
-```string trim(string s)```
+```string trim(string s)```  :tangerine:
+
+Removes spaces, tabs, newlines, and carriage returns
 
 ```string substring(string s, int start)```
 
 ```string substring(string s, int start, int end)```
+
+Currently Swift/T has a function with the same signature as previous but length instead of end.  Not sure how to deal with the compatibly.
 
 <!--
 :exclamation: I frequently make the mistake of writing subString in Java. Maybe that is a choice we should consider.
