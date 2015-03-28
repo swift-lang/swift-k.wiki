@@ -238,9 +238,9 @@ Currently Swift/T has a function with the same signature as previous but length 
 
 :sweat_drops: the delimiter argument is unique to ```string join()```
 
-```string replaceAll(string s, string find, string replacement)```
+```string replaceAll(string s, string find, string replacement)``` :tangerine: 
 
-```string replaceAll(string s, string find, string replacement, int start, int end)```
+```string replaceAll(string s, string find, string replacement, int start, int end)``` :tangerine: 
 
 ```string replaceAllRe(string s, string findRe, string replacementRe)```
 
