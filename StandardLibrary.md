@@ -229,9 +229,9 @@ Currently Swift/T has a function with the same signature as previous but length 
 * I think substring is fine, personally - Tim
 -->
 
-```string toUpper(string s)```
+```string toUpper(string s)``` :tangerine: 
 
-```string toLower(string s)```
+```string toLower(string s)``` :tangerine: 
 
 ```string join(string[] sa, string delimiter)```
 :exclamation: Overloading with the array join operation may be confusing.  stringJoin?
