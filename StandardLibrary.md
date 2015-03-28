@@ -174,7 +174,9 @@ Returns the n-th moment of an array about a value (center). For example, the mea
 
 ```string toString(float x)``` :tangerine: 
 
-```string toString(boolean b)``` :question: What is exact intended output?
+```string toString(boolean b)``` :tangerine: 
+
+Output is "true" or "false
 
 :exclamation: Swift/T includes a function ```repr``` that dumps any data type to a string in some implementation-specified form.  This may be useful too.  Also ```array_repr``` which is essentially map repr.
 
