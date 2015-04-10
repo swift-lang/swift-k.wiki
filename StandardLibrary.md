@@ -150,7 +150,7 @@ Normally distributed random with mu = 0 and sigma = 1.
 
 ```float moment(float[] a, int n, float center)```
 
-Returns the n-th moment of an array about a value (center). For example, the mean would be moment(a, 1), while the standard deviation is moment(a, 2, avg(a)).
+Returns the n-th moment of an array about a value (center). For example, the mean would be moment(a, 1, 0), while the standard deviation is sqrt(moment(a, 2, avg(a))).
 
 ```float moment(int[] a, int n, float center)```
 
@@ -269,6 +269,12 @@ Currently Swift/T has a function with the same signature as previous but length 
 :sweat_drops: It's not very common as far as I can tell. Is there at least one use case in the whole history of Swift? -Mihael
 
 ## Array functions
+
+### Straightforward functions ###
+
+```int length(T[K] a)```
+
+### Still open to discussion ###
 
 ```T[K] slice(T[K] a, int start, int end)```
 
