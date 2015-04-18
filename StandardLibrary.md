@@ -34,69 +34,69 @@ This mostly reflects pre 1.5 java.lang.Math
 
 ### Constants
 
-```PI ``` :tangerine: 
+```PI ``` :tangerine: :koala:
 
-```E ``` :tangerine: 
+```E ``` :tangerine: :koala:
 
 ### Trig functions
 
-```float sin(float x)``` :tangerine: 
+```float sin(float x)``` :tangerine: :koala:
 
-```float cos(float x)``` :tangerine:
+```float cos(float x)``` :tangerine: :koala:
 
-```float tan(float x)``` :tangerine:
+```float tan(float x)``` :tangerine: :koala:
 
-```float asin(float x)``` :tangerine:
+```float asin(float x)``` :tangerine: :koala:
 
-```float acos(float x)``` :tangerine:
+```float acos(float x)``` :tangerine: :koala:
 
-```float atan(float x)``` :tangerine:
+```float atan(float x)``` :tangerine: :koala:
 
-```float atan2(float y, float x)``` :tangerine:
+```float atan2(float y, float x)``` :tangerine: :koala:
 
 ### Exponentials/Powers
 
-```float exp(float x)``` :tangerine: 
+```float exp(float x)``` :tangerine: :koala:
 
-```float ln(float x)``` :tangerine: 
+```float ln(float x)``` :tangerine: :koala:
 
-```float log(float x, float base)``` :tangerine: 
+```float log(float x, float base)``` :tangerine: :koala:
 
 Note: in Swift/T we currently have log(float x) mean natural log.
 
-```float log10(float x)``` :tangerine: 
+```float log10(float x)``` :tangerine: :koala:
 
-```float pow(float base, float exponent)``` :tangerine:
+```float pow(float base, float exponent)``` :tangerine: :koala:
 
 ```float pow(int base, int exponent)``` :question: Should we support this overload?
 
-```float sqrt(float x)``` :tangerine: 
+```float sqrt(float x)``` :tangerine: :koala:
 
-```float cbrt(float x)``` :tangerine: 
+```float cbrt(float x)``` :tangerine: :koala:
     
 ### Rounding
 
-```float ceil(float x)``` :tangerine:
+```float ceil(float x)``` :tangerine: :koala:
 
-```float floor(float x)``` :tangerine:
+```float floor(float x)``` :tangerine: :koala:
 
-```float round(float x)``` :tangerine:
+```float round(float x)``` :tangerine: :koala:
 
 ### Misc
 
-```int min(int a, int b)``` :tangerine:
+```int min(int a, int b)``` :tangerine: :koala:
 
-```float min(float a, float b)```  :tangerine:
+```float min(float a, float b)```  :tangerine: :koala:
 
-```int max(int a, int b)```  :tangerine:
+```int max(int a, int b)```  :tangerine: :koala:
 
-```float max(float a, float b)```  :tangerine:
+```float max(float a, float b)```  :tangerine: :koala:
 
-```int abs(int z)``` :tangerine:
+```int abs(int z)``` :tangerine: :koala:
 
-```float abs(float x)``` :tangerine:
+```float abs(float x)``` :tangerine: :koala:
 
-```boolean isNaN(float x)``` :tangerine:
+```boolean isNaN(float x)``` :tangerine: :koala:
 
 :question: Do we need to document details of floating point behavior such as invalid values, etc?
 :sweat_drops: Yes, but we can postpone that. An initial iteration is probably going to have reasonably uniform behavior for both T and K
@@ -111,23 +111,33 @@ This probably needs some discussion.
 
 :santa: Maybe we should avoid having this be the canonical way for now?  I'm not confident on implementing it in T because it seems to depend on running arbitrary code lazily when an array is read.  How about if we had, as a lowest common denominator, a type random_state and functions random_state seed_random(int seed), (random_state, int) next_random(random_state state), etc.  You could use this to fill an array if needed.  It woudl be deterministic.  Maybe one downside is that programmers might accidentally bifurcate the RNG.
 
-```int randomInt(int seed, int sequenceNum, int min, int max)```
-Returns a deterministic uniform random sequence indexed by sequenceNum. 
+In /K this is currently based on SHA-1 hashes of seed:sequenceNum.
+
+```int randomInt(int seed, int sequenceNum, int min, int max)``` :koala:
+Returns a deterministic uniform random sequence indexed by sequenceNum. A rejection sampling algorithm is used to ensure that the numbers are uniformly distributed. The algorithm is as follows:
+
+1. compute a mask by calculating the smallest number of the form (2^k - 1) (i.e. all least significant bits of 1) such that mask > (max - min)
+2. pick hash, a random 64 bit number from a random source (SHA-1(seed << 32 + seq))
+3. If hash & mask < (max - min), return hash & mask + min.
+4. hash = hash ^ SHA-1(seed << 32 + (++seq))
+5. go to 3.
+
+The XOR in step 4 is used to ensure that a rejected sample does not lead to two consecutive numbers in the sequence being the same. If step 4 instead read hash = SHA-1(seed << 32 + (++seq)), then if randomInt(seed1, seq1) results in a rejected sample, but randomInt(seed1, seq1 + 1) does not, then randomInt(seed1, seq1) == randomInt(seed1, seq1 + 1).
 
 <!--
 :exclamation: The implementation will have to be inefficient unless the values are accessed in order. Well, maybe not. A crypto-hash of some function of the seed and the index could probably work as a democratically-slow random-access array.
 -->
 
-```float randomFloat(int seed, int sequenceNum, float min, float max)```
+```float randomFloat(int seed, int sequenceNum, float min, float max)``` :koala:
 
 Same, but with floats.
 <!--
 :santa: I'm not sure how I feel about the overloading here.  It seems surprising to me but I'm not sure why. - Tim
 -->
 
-```float randomGaussian(int seed, int sequenceNum)```
+```float randomGaussian(int seed, int sequenceNum)``` :koala:
 
-Normally distributed random with mu = 0 and sigma = 1.
+Normally distributed random with mu = 0 and sigma = 1. Uses a Box-Muller transform.
 
 ### Stats
 
@@ -135,24 +145,24 @@ Normally distributed random with mu = 0 and sigma = 1.
 :exclamation: Maybe. We should discuss.
 -->
 
-```float sum(float[] a)``` :tangerine: 
+```float sum(float[] a)``` :tangerine: :koala:
 :question: Guarantees about how the sum is computed, given that floating point addition is not associative/commutative?
 * dont make guarantees. Only reasonable guarantee would be serial from 0; parallel addition of partitions would be useful for huge arrays.  So leave order of addition undefined. - Mike
 
-```int sum(int[] a)``` :tangerine:
+```int sum(int[] a)``` :tangerine: :koala:
 * Do we want to add - perhaps elsewhere: ```string sum(string[] a)``` ?
 
 :sweat_drops: That would be equivalent to ```join()``` - Mihael
 
-```float avg(float[] a)```  :tangerine:
+```float avg(float[] a)```  :tangerine: :koala:
 
-```float avg(int[] a)```  :tangerine: 
+```float avg(int[] a)```  :tangerine: :koala:
 
-```float moment(float[] a, int n, float center)```
+```float moment(float[] a, int n, float center)``` :koala:
 
 Returns the n-th moment of an array about a value (center). For example, the mean would be moment(a, 1, 0), while the standard deviation is sqrt(moment(a, 2, avg(a))).
 
-```float moment(int[] a, int n, float center)```
+```float moment(int[] a, int n, float center)``` :koala:
 
 :question: Do we need shift and other bitwise operators? One could potentially use division/multiplication to emulate them, but there are subtleties with rounding and signs that might make it tricky.
 * I think if there is a use case common enough that people will need them, we should support them.  Emulation seems impractical. -Tim
@@ -160,21 +170,21 @@ Returns the n-th moment of an array about a value (center). For example, the mea
 
 ## Conversion functions
 
-```int toInt(float x)``` :tangerine:
+```int toInt(float x)``` :tangerine: :koala:
 
-```float toFloat(int z)``` :tangerine: 
+```float toFloat(int z)``` :tangerine: :koala:
 
-```int parseInt(string s, int base = 10)``` :tangerine: 
+```int parseInt(string s, int base = 10)``` :tangerine: :koala:
 
 * Note: base should be >= 2.
 
-```float parseFloat(string s)``` :tangerine: 
+```float parseFloat(string s)``` :tangerine: :koala:
 
-```string toString(int z)``` :tangerine: 
+```string toString(int z)``` :tangerine: :koala:
 
-```string toString(float x)``` :tangerine: 
+```string toString(float x)``` :tangerine: :koala:
 
-```string toString(boolean b)``` :tangerine: 
+```string toString(boolean b)``` :tangerine: :koala:
 
 Output is "true" or "false
 
@@ -194,7 +204,7 @@ Output is "true" or "false
 :exclamation: Swift/T's strcat takes string|float|int args.  This is tied into support for converting floats/ints to strings when concatenating to a string for the + operator. I can disentangle these two things - Tim.
 :sweat_drops: we can have that as default behavior. I believe K does an automatic conversion to string also.
 
-```string strcat(string|float|int... s)``` :tangerine:
+```string strcat(string|float|int... s)``` :tangerine: :koala:
 <!--
 :exclamation: I like Python's use of negative indices to signify an index relative to the end of the string. However, that doesn't work well with exclusive end indices (like Java's). Perhaps, a compromise solution would be to only use -1 to signify length(str).
 * Why not?  Python uses exclusive end indices. - Tim
@@ -202,25 +212,25 @@ Output is "true" or "false
 * in an end-exclusive convention, s.substring(0,0) should be an empty string though. s.substring(0, 1) is the first character only. I tested this in both Python and Java. There is an issue though, that Python's slice syntax treats a non-existent end index differently from -1.  s[0:] is all n digits of the string, s[0:0] is the empty string, s[0:-1] is first n - 1 digits of the string.  Maybe the crux of it is that we can't emulate Python's negative indices by mapping an absent end index to -1? - Tim
 -->
 
-```int length(string s)``` :tangerine: 
+```int length(string s)``` :tangerine: :koala:
 
-```string[] split(string s, string delimiter)``` :tangerine: 
+```string[] split(string s, string delimiter)``` :tangerine: :koala:
 
-```string[] split(string s, string delimiter, int maxSplit)```
+```string[] split(string s, string delimiter, int maxSplit)``` :koala:
 
-```string[] splitRe(string s, string regexp)```
+```string[] splitRe(string s, string regexp)``` :koala:
 
-```string[] splitRe(string s, string regexp, int maxSplit)```
+```string[] splitRe(string s, string regexp, int maxSplit)``` :koala:
 
  like split(), except the delimiter is a regular expression
 
-```string trim(string s)```  :tangerine:
+```string trim(string s)```  :tangerine: :koala:
 
 Removes spaces, tabs, newlines, and carriage returns
 
-```string substring(string s, int start)```
+```string substring(string s, int start)``` :koala:
 
-```string substring(string s, int start, int end)```
+```string substring(string s, int start, int end)``` :koala:
 
 Currently Swift/T has a function with the same signature as previous but length instead of end.  Not sure how to deal with the compatibly.
 
@@ -229,38 +239,38 @@ Currently Swift/T has a function with the same signature as previous but length 
 * I think substring is fine, personally - Tim
 -->
 
-```string toUpper(string s)``` :tangerine: 
+```string toUpper(string s)``` :tangerine: :koala:
 
-```string toLower(string s)``` :tangerine: 
+```string toLower(string s)``` :tangerine: :koala:
 
-```string join(string[] sa, string delimiter)```
+```string join(string[] sa, string delimiter)``` :koala:
 :exclamation: Overloading with the array join operation may be confusing.  stringJoin?
 
 :sweat_drops: the delimiter argument is unique to ```string join()```
 
-```string replaceAll(string s, string find, string replacement)``` :tangerine: 
+```string replaceAll(string s, string find, string replacement)``` :tangerine: :koala:
 
-```string replaceAll(string s, string find, string replacement, int start, int end)``` :tangerine: 
+```string replaceAll(string s, string find, string replacement, int start, int end)``` :tangerine: :koala:
 
-```string replaceAllRe(string s, string findRe, string replacementRe)```
+```string replaceAllRe(string s, string findRe, string replacementRe)``` :koala:
 
-```string replaceAllRe(string s, string findRe, string replacementRe, int start, int end)```
+```string replaceAllRe(string s, string findRe, string replacementRe, int start, int end)``` :koala:
 
 :exclamation: This is meant to allow the use of capture groups to, for example, do replacements of the sort "key1=v1, key2=v2,..." &rarr; "rep1=v1, rep2=v2,...".
 
-```int indexOf(string s, string find, int start)```
+```int indexOf(string s, string find, int start)``` :koala:
 
-```int indexOf(string s, string find, int start, int end)```
+```int indexOf(string s, string find, int start, int end)``` :koala:
 
-```int lastIndexOf(string s, string find, int start)```
+```int lastIndexOf(string s, string find, int start)``` :koala:
 
-```int lastIndexOf(string s, string find, int start, int end)```
+```int lastIndexOf(string s, string find, int start, int end)``` :koala:
 
 ```string format(string spec, any... args)```
 
-```boolean matches(string s, string re)```
+```boolean matches(string s, string re)``` :koala:
 
-```string[] findAllRe(string s, string re)```
+```string[] findAllRe(string s, string re)``` :koala:
 
 :question: Not sure about this one, but because we would not otherwise offer a comprehensive regexp library, this could be used to return an array with all capture groups in a regexp. I do not see how this would be possible with any of the other functions.
 
@@ -272,7 +282,7 @@ Currently Swift/T has a function with the same signature as previous but length 
 
 ### Straightforward functions ###
 
-```int length(T[K] a)```
+```int length(T[K] a)``` :koala:
 
 ### Still open to discussion ###
 
@@ -338,7 +348,7 @@ Returns true if the array contains the key whenever the function runs (maybe bef
 
 ## I/O
 
-```any read(file f, string format="None")```
+```any read(file f, string format="None", any[string] options = {})``` :koala:
 
 :exclamation: Reads data from a file. A minimum of the following formats should be supported:
  * "None" - read the entire file as a string
@@ -355,15 +365,17 @@ Other possible/desired formats:
 
 :sweat_drops: Random string. The implementation should produce an error for an unrecognized format.
 
-```file write(any data, string format="None")```
+```file write(any data, string format="None", any[string] options = {})``` :koala: 
 
 The inverse of read(), with relevant constraints on what "None" and "CSV" can do.
 
-```string getEnv(string name)```
+```string getEnv(string name)``` :koala: 
 
 :question: should we disambiguate between an undefined environment variable and an environment variable set to the empty string, e.g. with an extra output argument?  99% of the time the difference isn't important, but some applications may want to handle them differently.  May not be worth the hassle, or we could provide a separate function to check if it was defined.
 
 :sweat_drops: Excellent point. Why don't we have ```null```?
+
+In /K, this returns an empty string for a non-existent variable.
 
 ## Blobs
 Swift/T supports a range of functions for working with binary blobs.  I've included the major functions here for reference.
@@ -405,10 +417,12 @@ Assertions may not be to everyone's taste, but they can be very useful, especial
 
 assertEqual requires equality comparison to be supported.  assertLT/assertLTE require the type to be one with a logical order.  For now, implemented a limited set of overloads for TEq in {string, int, float, bool} and TOrdered in {int, float}.
 
-```(void o) assert(boolean condition, string msg="assertion failed")``` :tangerine:
+```(void o) assert(boolean condition, string msg="assertion failed")``` :tangerine: :koala: 
 
-```(void o) assertEqual(TEq v1, TEq v2, string msg="assertion failed")``` :tangerine:
+```(void o) assertEqual(TEq v1, TEq v2, string msg="assertion failed")``` :tangerine: :koala: 
 
-```(void o) assertLT(TOrdered v1, TOrdered v2, string msg="assertion failed")``` :tangerine:
+```(void o) assertAlmostEqual(float v1, float v2, float tolerance = 0.0, string msg="assertion failed")``` :koala: 
 
-```(void o) assertLTE(TOrdered v1, TOrdered v2, string msg="assertion failed")``` :tangerine:
+```(void o) assertLT(TOrdered v1, TOrdered v2, string msg="assertion failed")``` :tangerine: :koala:
+
+```(void o) assertLTE(TOrdered v1, TOrdered v2, string msg="assertion failed")``` :tangerine: :koala:
